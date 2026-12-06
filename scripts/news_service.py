@@ -39,7 +39,7 @@ from aiohttp import web
 
 import dj_script
 import voicevox_synth
-from audio import AudioError, wav_duration
+from audio import AudioError, audio_duration, wav_duration
 from bgm_pool import USED_KEEP_DEFAULT, take_bgm
 from common import (
     PROJECT_ROOT,
@@ -321,7 +321,7 @@ class NewsService:
         if path is None:
             return None
         try:
-            duration = wav_duration(path)
+            duration = audio_duration(path)
         except AudioError:
             return None
         return Item(path=path, kind="music", duration=duration)

@@ -26,8 +26,7 @@ USED_SUBDIR = "used"
 
 # used/ に残す曲数の既定。1 曲 5 MB あるので放っておくと際限なく増える
 # (reuse_count = 5 / 1 サイクル 60 秒なら 3 日で約 850 曲 = 4.2 GB)。
-# start_all.sh も 3 日より古いものを消すが、あれは起動時にしか走らないので
-# 連続運転では効かない。退避するたびにここで削る。
+# 退避するたびにここで削る。起動時には日付による削除をしない。
 USED_KEEP_DEFAULT = 100
 
 
@@ -48,8 +47,9 @@ def pool_files(pool_dir: Path) -> list[Path]:
         return []
     files = [
         p
-        for p in pool_dir.glob("*.wav")
-        if p.is_file() and not p.name.endswith((".tmp.wav", ".raw.wav"))
+        for p in pool_dir.iterdir()
+        if p.is_file() and p.suffix.lower() in (".wav", ".mp3")
+        and not p.name.endswith((".tmp.wav", ".raw.wav", ".tmp.mp3"))
     ]
     return sorted(files, key=lambda p: p.stat().st_mtime)
 
@@ -65,7 +65,7 @@ def trim_used(pool_dir: Path, keep: int = USED_KEEP_DEFAULT) -> int:
     if keep <= 0 or not used_dir.is_dir():
         return 0
     files = sorted(
-        (p for p in used_dir.glob("*.wav") if p.is_file()),
+        (p for p in used_dir.iterdir() if p.is_file() and p.suffix.lower() in (".wav", ".mp3")),
         key=lambda p: p.stat().st_mtime,
         reverse=True,
     )

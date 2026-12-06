@@ -23,7 +23,7 @@ import sys
 import time
 from pathlib import Path
 
-from audio import AudioError, normalize, wav_duration
+from audio import AudioError, normalize, audio_duration
 from bgm_pool import USED_SUBDIR, pool_files, prompt_hash, sweep_stale
 from common import load_settings, resolve_path
 
@@ -85,13 +85,13 @@ class BgmWorker:
 
         # 正規化前のファイルが pool_files に見えないよう .raw.wav を経由する
         raw = self.pool_dir / f"{name}.raw.wav"
-        final = self.pool_dir / f"{name}.wav"
+        final = self.pool_dir / f"{name}.mp3"
         self.last_failed_hard = False
         try:
             elapsed = self.gen.generate(prompt, raw, self.duration)
             # スピーチと交互に流すのでラウドネスを揃えてからプールに置く
             normalize(raw, final, self.loudness)
-            made = wav_duration(final)
+            made = audio_duration(final)
         except (RuntimeError, OSError, AudioError) as e:
             log(f"生成に失敗しました: {e}")
             self.last_failed_hard = True
@@ -140,13 +140,13 @@ def main() -> int:
     if args.status:
         pool_dir = resolve_path(settings["bgm"]["pool_dir"])
         files = pool_files(pool_dir)
-        used = len(list((pool_dir / USED_SUBDIR).glob("*.wav")))
+        used = len([p for p in (pool_dir / USED_SUBDIR).iterdir() if p.suffix.lower() in (".wav", ".mp3")]) if (pool_dir / USED_SUBDIR).is_dir() else 0
         print(
             f"{pool_dir}: {len(files)} 曲 "
             f"(目標 {settings['bgm']['pool_target']}) / 使用済み {used} 曲"
         )
         for p in files:
-            print(f"  {p.name}  {wav_duration(p):.1f} 秒")
+            print(f"  {p.name}  {audio_duration(p):.1f} 秒")
         return 0
 
     worker = BgmWorker(settings)

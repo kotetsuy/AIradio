@@ -33,6 +33,21 @@ def wav_duration(path: Path) -> float:
         raise AudioError(f"wav を読めません: {path} ({e})") from e
 
 
+def audio_duration(path: Path) -> float:
+    """WAV または MP3 の長さを秒単位で返す。"""
+    if path.suffix.lower() == ".wav":
+        return wav_duration(path)
+    try:
+        result = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+            check=True, capture_output=True, text=True,
+        )
+        return float(result.stdout.strip())
+    except (OSError, subprocess.CalledProcessError, ValueError) as e:
+        raise AudioError(f"音声の長さを取得できません: {path} ({e})") from e
+
+
 def normalize(src: Path, dst: Path, conf: dict) -> Path:
     """loudnorm をかけて dst に書く。dst を返す。
 
@@ -44,7 +59,8 @@ def normalize(src: Path, dst: Path, conf: dict) -> Path:
     push してしまうのを防ぐため。
     """
     dst.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dst.with_suffix(dst.suffix + ".tmp.wav")
+    is_mp3 = dst.suffix.lower() == ".mp3"
+    tmp = dst.with_name(dst.stem + ".tmp" + dst.suffix)
     loudnorm = (
         f"loudnorm=I={conf.get('target_lufs', -16.0)}"
         f":LRA={conf.get('target_lra', 11.0)}"
@@ -56,9 +72,9 @@ def normalize(src: Path, dst: Path, conf: dict) -> Path:
         "-af", loudnorm,
         "-ar", str(conf.get("sample_rate", 44100)),
         "-ac", "2",
-        "-c:a", "pcm_s16le",
-        str(tmp),
     ]
+    cmd += ["-c:a", "libmp3lame", "-b:a", "192k"] if is_mp3 else ["-c:a", "pcm_s16le"]
+    cmd.append(str(tmp))
     try:
         subprocess.run(cmd, check=True, capture_output=True, text=True)
     except FileNotFoundError as e:
@@ -95,7 +111,7 @@ def main() -> int:
     except AudioError as e:
         print(e, file=sys.stderr)
         return 1
-    print(f"{out} ({wav_duration(out):.2f} 秒)")
+    print(f"{out} ({audio_duration(out):.2f} 秒)")
     return 0
 
 

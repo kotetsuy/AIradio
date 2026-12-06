@@ -328,9 +328,8 @@ cycle the directory grows by roughly **850 clips = 4.2 GB every three days**.
 `[bgm] used_keep` (100 by default) keeps the newest by mtime, trimmed by
 `take_bgm` the moment it retires a clip.
 
-**Do not leave this to startup cleanup.** `start_all.sh` also deletes anything
-older than three days, but it only runs at startup, which never happens during a
-long broadcast.
+The startup script does not delete used music by age; the count limit also
+works during a long broadcast.
 
 `os.utime(dst)` runs before the retired clip is returned. `shutil.move`
 preserves mtime, so without it a `reuse_count = 1` clip (never touched by

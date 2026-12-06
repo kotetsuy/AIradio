@@ -72,6 +72,8 @@ class BgmGenerator:
     def __init__(self, conf: dict):
         from heartlib import HeartMuLaGenPipeline
 
+        # Allow faster float32 matrix multiplication where the GPU supports it.
+        torch.set_float32_matmul_precision("high")
         _patch_torchaudio_save()
         self.conf = conf
         model_path = str(resolve_path(conf["model_path"]))

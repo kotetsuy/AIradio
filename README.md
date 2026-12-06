@@ -211,7 +211,7 @@ no second copy to keep in sync.
 | `[bgm] duration_sec` | `30` | clip length (**an upper bound** — clips often end early) |
 | `[bgm] min_duration_sec` | `18` | clips shorter than this are discarded and regenerated |
 | `[bgm] pool_target` | `3` | target stock in the pool |
-| `[bgm] used_keep` | `100` | how many played clips to keep in `used/` (5 MB each); 0 or less means unlimited |
+| `[bgm] used_keep` | `100` | how many played clips to keep in `used/`; 0 or less means unlimited |
 | `[bgm] reuse_count` | `5` | how many cycles one clip is replayed before retiring |
 | `[script] max_chars` | `220` | script length (≈30 s) |
 | `[script] filler_max_chars` | `60` | small-talk length (≈5–10 s) |
@@ -224,6 +224,9 @@ no second copy to keep in sync.
 **Do not lower `[bgm] reuse_count`.** Music generation takes about 4.7× real
 time, so one clip per cycle cannot keep up; at 1 the show lives permanently in
 `FILLER_LOOP`. The reasoning and measurements are in [TECHNICAL.md](TECHNICAL.md) §6.
+
+New music is stored as 192 kbps MP3; existing WAV music remains playable. The
+Icecast stream is separately encoded at 128 kbps.
 
 Change the music prompt or its length and `bgm_worker` discards the now-stale
 clips on its next start (the prompt fingerprint is in the filename).

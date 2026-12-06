@@ -36,7 +36,7 @@ VOICEVOX_IMAGE="voicevox/voicevox_engine:cpu-ubuntu20.04-latest"
 # ここを settings.toml の [bgm].python と食い違わせないこと。
 HEART_PYTHON="$HOME/heartlib/.venv/bin/python"
 
-# 掃除の保持日数 (cache/bgm_pool/used と cache/scripts_tts)
+# 原稿音声キャッシュの保持日数
 KEEP_DAYS=3
 
 # Chrome / GUIアプリが PipeWire の pulse ソケットに繋がるようにする。
@@ -158,11 +158,11 @@ fi
 mkdir -p logs cache/bgm_pool/used cache/fillers cache/scripts_tts db
 
 # ---- 0. ディスク掃除 -----------------------------------------------------
-# 再生済み BGM と原稿 wav は溜まる一方なので、起動のたびに古いものを消す。
+# 原稿 wav は溜まる一方なので、起動のたびに古いものを消す。
+# 再生済み BGM は日付では削除せず、used_keep の件数で管理する。
 # news/ の掃除は Gcrawler 側の責務 (AIradio は直近3日ぶんを読むだけ)。
 
-log "古いキャッシュを掃除します (${KEEP_DAYS}日より前)"
-find cache/bgm_pool/used -type f -mtime "+${KEEP_DAYS}" -delete 2>/dev/null || true
+log "古い原稿音声キャッシュを掃除します (${KEEP_DAYS}日より前)"
 find cache/scripts_tts   -type f -mtime "+${KEEP_DAYS}" -delete 2>/dev/null || true
 
 # ---- 1. VOICEVOX (docker) ----------------------------------------------

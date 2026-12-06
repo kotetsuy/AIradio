@@ -208,7 +208,7 @@ PYTHONPATH=scripts ~/heartlib/.venv/bin/python scripts/bench_phase0.py --clips 3
 | `[bgm] duration_sec` | `30` | BGM の尺 (**上限**。短く終わることがある) |
 | `[bgm] min_duration_sec` | `18` | これより短く出来た曲は捨てて作り直す |
 | `[bgm] pool_target` | `3` | プール目標在庫数 |
-| `[bgm] used_keep` | `100` | `used/` に残す再生済みの曲数（1曲5MB）。0以下で無制限 |
+| `[bgm] used_keep` | `100` | `used/` に残す再生済みの曲数。0以下で無制限 |
 | `[bgm] reuse_count` | `5` | 同じ曲を何サイクル使い回してから捨てるか |
 | `[script] max_chars` | `220` | 原稿の長さ (≒30秒) |
 | `[script] filler_max_chars` | `60` | ショートトークの長さ (≒5〜10秒) |
@@ -221,6 +221,9 @@ PYTHONPATH=scripts ~/heartlib/.venv/bin/python scripts/bench_phase0.py --clips 3
 **`[bgm] reuse_count` は下げないこと。** BGM の生成は実時間の約 4.7 倍かかり、
 1 サイクル 1 曲では供給が追いつかない。1 にすると FILLER_LOOP が常態化する。
 理由と実測は [TECHNICALJ.md](TECHNICALJ.md) §6。
+
+新しい BGM は 192 kbps の MP3 で保存し、既存の WAV も再生できる。
+Icecast の配信は別途 128 kbps でエンコードする。
 
 BGM のプロンプトか尺を変えると、bgm_worker が次の起動時に**プール内の
 古いスタイルの曲を捨てる** (ファイル名にプロンプトの指紋が入っている)。
