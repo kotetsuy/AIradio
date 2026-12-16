@@ -37,7 +37,7 @@ start ─→ INTRO (self-introduction) ─→ SPEAKING (a news story, ~30 s)
 | Python | 3.12+ and [uv](https://docs.astral.sh/uv/) |
 | Liquidsoap | 2.4 (**2.x required** — the 1.x API names differ substantially) |
 | Icecast | 2.5 |
-| LLM | Qwen3.6-35B-A3B via llama-server (native gfx1151 build) |
+| LLM | Qwen4-35B-A3B via llama-server (native gfx1151 build) |
 | TTS | VOICEVOX ENGINE (docker) |
 | Music | [HeartMuLa](https://github.com/kotetsuy/heartlib), run from `~/heartlib/.venv` |
 | Also | ffmpeg (loudness), tmux, docker, google-chrome (optional) |
@@ -118,8 +118,10 @@ Their locations are set at the top of `start_all.sh`. Edit them if yours differ.
 
 ```bash
 LLAMA_BIN="$HOME/llama.cpp/build/bin/llama-server"
-QWEN_MODEL="$HOME/AIassistant/qwen3.6/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf"
+QWEN_MODEL="$HOME/qwen4/Qwen4-35B-A3B-Q4_K-00001-of-00003.gguf"
 ```
+
+Place all three Q4_K shards in `~/qwen4/`. The launcher passes the first shard to llama-server.
 
 Startup uses ROCm 10.2 at `/opt/rocm/core-10.2`. For another installation,
 run `ROCM_PATH=/path/to/rocm ./start_all.sh`.

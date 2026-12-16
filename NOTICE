@@ -44,7 +44,7 @@ carries its own terms, which the operator is responsible for observing.
 - HeartMuLa, used to generate the background music.
   https://github.com/kotetsuy/heartlib
 
-- Qwen3.6 (served via llama.cpp) for script generation.
+- Qwen4 (served via llama.cpp) for script generation.
 
 - News articles are fetched by a separate project (Gcrawler) from GIGAZINE
   and remain the property of their publisher. This repository contains no

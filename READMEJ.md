@@ -36,7 +36,7 @@ English: [README.md](README.md) / [TECHNICAL.md](TECHNICAL.md)。
 | Python | 3.12 以上と [uv](https://docs.astral.sh/uv/) |
 | Liquidsoap | 2.4 (**2.x 必須**。1.x とは API 名が大きく違う) |
 | Icecast | 2.5 |
-| LLM | Qwen3.6-35B-A3B (llama-server, gfx1151 ネイティブビルド) |
+| LLM | Qwen4-35B-A3B (llama-server, gfx1151 ネイティブビルド) |
 | TTS | VOICEVOX ENGINE (docker) |
 | BGM | [HeartMuLa](https://github.com/kotetsuy/heartlib) (`~/heartlib/.venv` で動かす) |
 | その他 | ffmpeg (ラウドネス正規化), tmux, docker, google-chrome (任意) |
@@ -116,8 +116,10 @@ uv run --no-sync gigazine_crawler.py    # 既定 10 件
 
 ```bash
 LLAMA_BIN="$HOME/llama.cpp/build/bin/llama-server"
-QWEN_MODEL="$HOME/AIassistant/qwen3.6/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf"
+QWEN_MODEL="$HOME/qwen4/Qwen4-35B-A3B-Q4_K-00001-of-00003.gguf"
 ```
+
+Q4_K の全 3 ファイルを `~/qwen4/` に置き、起動時は先頭ファイルを指定します。
 
 起動時は ROCm 10.2 の `/opt/rocm/core-10.2` を使用する。別の配置なら
 `ROCM_PATH=/path/to/rocm ./start_all.sh` で指定する。

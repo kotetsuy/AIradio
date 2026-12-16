@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qwen3.6 (llama-server) で DJ の喋る原稿を作る。
+"""Qwen4 (llama-server) で DJ の喋る原稿を作る。
 
   uv run --no-sync scripts/dj_script.py --news        # ニュース原稿を1本
   uv run --no-sync scripts/dj_script.py --intro       # 起動時の自己紹介

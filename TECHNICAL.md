@@ -16,7 +16,7 @@ Japanese file.
           │  file contract only — no IPC, no shared process
   ┌───────▼──────────────────────────────────────────────┐
   │ news_service.py   the conductor (asyncio)             │
-  │   pick a story → Qwen3.6 writes it → VOICEVOX speaks  │
+  │   pick a story → Qwen4 writes it → VOICEVOX speaks  │
   └───────┬───────────────────────────┬──────────────────┘
           │ push to the program queue │ WebSocket
   ┌───────▼────────┐                  │  subtitles, background, lip-sync
@@ -241,7 +241,7 @@ This is the tightest part of the system.
 ### 6.1 Phase 0 benchmark — "30 s in 60 s" does not hold
 
 HeartMuLa's "about 60 seconds for a 30-second clip" is a **standalone** figure.
-In production the same GPU is also running llama-server (Qwen3.6-35B-A3B) for
+In production the same GPU is also running llama-server (Qwen4-35B-A3B) for
 scripts. Measured under that load (2026-08-10 / gfx1151 / raw data in
 `logs/bench_phase0.json`):
 

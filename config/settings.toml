@@ -82,7 +82,7 @@ sample_rate = 44100
 
 [llm]
 base_url = "http://localhost:9931"
-model = "qwen3.6"
+model = "qwen4"
 max_tokens = 512
 temperature = 0.8
 # プロンプトに添付する直近原稿数 (言い回しの重複回避)
