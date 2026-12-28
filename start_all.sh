@@ -117,7 +117,7 @@ done
 [[ -f config/settings.toml ]] || die "config/settings.toml がありません"
 [[ -f config/icecast.xml   ]] || die "config/icecast.xml がありません"
 [[ -f liquidsoap/radio.liq ]] || die "liquidsoap/radio.liq がありません"
-[[ -f vroid/dj.vrm ]] || warn "vroid/dj.vrm がありません (アバターが表示されません)"
+[[ -f vroid/Natsu_Bandgal_Final.vrm ]] || warn "vroid/Natsu_Bandgal_Final.vrm がありません (アバターが表示されません)"
 [[ -x "$HEART_PYTHON" ]] || warn "HeartMuLa の venv がありません: ${HEART_PYTHON} (BGM 生成なしで起動します)"
 
 # ポートは settings.toml から取る (スクリプトと設定の二重管理を避ける)。

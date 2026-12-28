@@ -72,7 +72,7 @@ Do not add torch to AIradio's venv.
 cp config/settings.local.toml.example config/settings.local.toml
 ```
 
-Put a VRM avatar at `vroid/dj.vrm`. The audio works without it (you just get a
+Put a VRM avatar at `vroid/Natsu_Bandgal_Final.vrm`. The audio works without it (you just get a
 warning).
 
 > **⚠ Change the Icecast password.**
@@ -264,7 +264,7 @@ and never deletes.
 | `hipErrorInvalidImage` and friends | Check that `HSA_OVERRIDE_GFX_VERSION` is unset. On gfx1151 it **must not** be set |
 | Dependencies broke | Use `uv run --no-sync`, not `uv run` (a sync rebuilds the venv) |
 
-A missing `vroid/dj.vrm`, `google-chrome` or `~/heartlib/.venv` is a warning
+A missing `vroid/Natsu_Bandgal_Final.vrm`, `google-chrome` or `~/heartlib/.venv` is a warning
 only and startup continues — you get no avatar, no auto-opened browser, or no
 music generation respectively.
 
