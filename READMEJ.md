@@ -71,7 +71,7 @@ AIradio 側の venv に torch は入れないこと。
 cp config/settings.local.toml.example config/settings.local.toml
 ```
 
-`vroid/Natsu_Bandgal_Final.vrm` にアバターの VRM を置く。無くても音は出る (警告が出るだけ)。
+`vroid/Natsu_BandGal_Slim_V2.vrm` にアバターの VRM を置く。無くても音は出る (警告が出るだけ)。
 
 > **⚠ Icecast のパスワードを変えること。**
 > リポジトリには Icecast の既定値 `hackme` が入ったままになっている。
@@ -261,7 +261,7 @@ logs/bench_phase0.json  Phase 0 ベンチの生データ
 | `hipErrorInvalidImage` 等 | `HSA_OVERRIDE_GFX_VERSION` を設定していないか確認。gfx1151 では**設定してはいけない** |
 | 依存が壊れた | `uv run` ではなく `uv run --no-sync` を使うこと (`uv sync` が venv を作り直す) |
 
-`vroid/Natsu_Bandgal_Final.vrm` が無い、`google-chrome` が無い、`~/heartlib/.venv` が無いは
+`vroid/Natsu_BandGal_Slim_V2.vrm` が無い、`google-chrome` が無い、`~/heartlib/.venv` が無いは
 いずれも警告どまりで起動は続く (それぞれアバター無し / 手動でブラウザを開く /
 BGM 生成無しになる)。
 
